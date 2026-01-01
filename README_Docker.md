@@ -18,3 +18,19 @@ sudo docker run user/frontend:latest
 ```docker
 sudo docker run -p 3000:3000 user/frontend:latest
 ```
+
+## Update source code in client PC
+* Method 1 : We have to rebuild docker image to take effect.
+```docker
+sudo docker run -p 3000:3000 user/frontend:latest
+```
+
+* Method 2 : We set docker volume dependencies
+    - we make two volumes below when run the docker image:
+    1. "-v /app/node_modules" means refer to docker internal folder.
+    2. "-v $(pwd):/app" means refer to client PC's folder.
+        so if client folder file changed, docker will detected and refer to the changed file.
+```docker
+sudo docker run -p 3000:3000 -v /app/node_modules -v $(pwd):/app user/frontend:latest
+```
+

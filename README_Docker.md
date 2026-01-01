@@ -1,6 +1,6 @@
 # Dockerfile for development
 ## Create Dockerfile.dev and build its image
-```docker
+```bash
 sudo docker build -f ./Dockerfile.dev -t user/frontend:latest
 ```
 
@@ -15,7 +15,7 @@ sudo docker run user/frontend:latest
 * OK : http://172.17.0.2:3000 (from this client PC)
 * OK : http://localhost:3000 (from this client PC)
 * OK : http://192.168.11.240:3000 (from another machine in the same LAN)
-```docker
+```bash
 sudo docker run -p 3000:3000 user/frontend:latest
 ```
 
@@ -30,7 +30,25 @@ sudo docker run -p 3000:3000 user/frontend:latest
     1. "-v /app/node_modules" means refer to docker internal folder.
     2. "-v $(pwd):/app" means refer to client PC's folder.
         so if client folder file changed, docker will detected and refer to the changed file.
-```docker
+```bash
 sudo docker run -p 3000:3000 -v /app/node_modules -v $(pwd):/app user/frontend:latest
 ```
 
+* Method 3 : Use docker compose
+```yml
+version: '3'
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - /app/node_modules
+      - .:/app
+```
+```bash
+sudo docker compose up
+```
+If we changed source code, the docker web display will also be changed.
